@@ -44,3 +44,26 @@ test_that("condition helpers attach parent and specific classes", {
   expect_warning(.gk_warn("careful", class = "uncallable"), class = "gatekeepr_warning_uncallable")
   expect_identical(.gk_cli_escape("{a}"), "{{a}}")
 })
+
+test_that("misspelt choices raise the package input error class", {
+  cfg <- gk_example_config()
+  prep <- gk_prepare(gk_simulate(n_cells = 200L, seed = 1L), cfg, quiet = TRUE)
+  expect_error(gk_correct(prep, method = "nope"), class = "gatekeepr_error_input")
+  expect_error(gk_correct(prep, method = "nope"), "must be one of")
+  expect_error(gk_example_path("nope"), class = "gatekeepr_error")
+  expect_error(gk_embed(prep, basin_method = "nope"), class = "gatekeepr_error_input")
+  expect_s3_class(gk_correct(prep, method = "none"), "gk_corrected")
+  expect_identical(basename(gk_example_path()), "example-slide")
+  x <- gk_read_cellspec(gk_example_path("example-slide"))
+  out <- withr::local_tempdir()
+  expect_error(gk_write_cellspec(x, file.path(out, "nope"), format = "nope"),
+    class = "gatekeepr_error_input")
+  # An unambiguous prefix still selects a format, as with match.arg().
+  expect_no_error(gk_write_cellspec(x, file.path(out, "prefix"), format = "leg"))
+  expect_true(dir.exists(file.path(out, "prefix")))
+  chooser <- function(choice = c("first", "second")) .gk_arg_match(choice)
+  expect_identical(chooser(), "first")
+  expect_identical(chooser("second"), "second")
+  err <- expect_error(chooser("third"), class = "gatekeepr_error_input")
+  expect_match(conditionMessage(err), "`choice` must be one of")
+})

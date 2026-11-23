@@ -139,6 +139,25 @@
   sum(maxab + log(exp(a - maxab) + exp(b - maxab)))
 }
 
+# TRUE when at least nine in ten values of a pool are one value tied at
+# `bound`: the pool is then a point mass, not a spread a Gaussian can describe.
+# The share is a package choice, not a literature value. On the example slide
+# collapsed fits have 99-100 % tied values and sound fits at most 63 %.
+.gk_mostly_tied <- function(pool, bound) {
+  length(pool) > 0L && mean(pool == bound) >= 0.9
+}
+
+# TRUE when a mixture component has collapsed onto such a point mass and has
+# pulled the cut next to it: the cut lies within the last twentieth of the way
+# from the mean of the other component to `bound`. A pool that is tied at a
+# floor or at saturation while the cut stays in the gap between the two modes
+# is a sound fit and is kept. The twentieth is a package choice, not a
+# literature value: collapsed fits on the example slide lie within the last
+# hundredth, sound fits on floored or saturated scores beyond a third.
+.gk_collapsed_at_bound <- function(pool, bound, cut, other_mean) {
+  .gk_mostly_tied(pool, bound) && abs(bound - cut) <= 0.05 * abs(bound - other_mean)
+}
+
 .gk_estimate_mixture <- function(x, args) {
   v <- .gk_finite_values(x, as.integer(args$min_n))
   if (is.null(v)) return(.gk_no_separation("NOT_CALLABLE_UNDERPOWERED",
@@ -203,6 +222,18 @@
   }
   negative <- v[v <= cut]
   positive <- v[v > cut]
+  # A Gaussian component cannot describe a point mass. Scores clipped at a
+  # bound (robust z-scores are clipped to [-5, 5]) pile up on it; EM then
+  # shrinks one component onto the tied values and moves the cut next to the
+  # bound, so that separated cells short of the bound fall on the wrong side.
+  if (.gk_collapsed_at_bound(positive, max(v), cut, mu[[1L]]) ||
+    .gk_collapsed_at_bound(negative, min(v), cut, mu[[2L]])) {
+    return(.gk_no_separation(details = paste(
+      "A mixture component collapsed onto tied scores at the bound of the score range",
+      "(clipped scores) and moved the cut next to it; use the valley or tail method,",
+      "or scores that are not clipped."
+    )))
+  }
   list(
     status = "CALLABLE", estimate = cut, crossing = cut,
     negative_q99 = unname(stats::quantile(negative, 0.99)),
@@ -322,7 +353,7 @@
 #' @examples
 #' prep <- gk_prepare(gk_example_path("example-slide"), gk_example_config(), quiet = TRUE)
 #' thresholds <- gk_thresholds(prep, gk_example_config(), seed = 1L)
-#' thresholds[, c("marker", "status", "estimate")]
+#' as.data.frame(thresholds)[, c("marker", "status", "estimate")]
 #'
 #' @family thresholds
 #' @export

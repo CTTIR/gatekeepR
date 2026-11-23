@@ -122,6 +122,12 @@ gk_export(snap, "reviews/example-01")
 gk_verify_export("reviews/example-01", expected_review_id = snap$review_id_full)
 ```
 
+`robust_z` scores are clipped to the range from -5 to 5. On the example slide
+the strongly stained markers CD8, CD20, CD68 and CD31 pile up at 5, and the
+`mixture` method reports them as not callable instead of placing a cut next
+to the clip. Leave out `correction`, or give such markers the `valley` method
+in the panel, to call them (see the article on threshold methods).
+
 ## Installation and first use
 
 R 4.1 or later is required. Install the source archive prepared for this version
@@ -178,7 +184,7 @@ snapshot download. An export opens as a read-only inspector with
 ## Version 1.1 migration and verification
 
 Preserve existing source data, model files, checkpoints and exports. Version 2
-exports bind typed replay inputs, scores, localization, effective cells and
+exports bind typed replay inputs, scores, localisation, effective cells and
 states, reviewer decisions, correction parameters, actual source identity and
 review status. Verification checks exact numeric transport and shared-API replay.
 Keep `snapshot$review_id_full` separately; pass it as `expected_review_id` to
@@ -194,13 +200,13 @@ merely to migrate its storage.
 
 The bundled panel and simulated data are examples. Study-specific method
 qualification, human review, hosted CI and submission acceptance are separate
-from local package checks. See [MAINTENANCE.md](MAINTENANCE.md) for audit evidence.
+from local package checks.
 
 ## Contributing
 
 Follows the [CTTIR contributing guide](https://github.com/CTTIR/.github/blob/main/CONTRIBUTING.md).
 
-## License
+## Licence
 
 MIT
 
