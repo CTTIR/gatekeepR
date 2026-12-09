@@ -1,10 +1,11 @@
 Package: gatekeepR
 Title: Reviewable Marker Gating and Phenotyping for Multiplexed Imaging
 Version: 1.2.0
-Authors@R:
-    person("R.", "Heller",
-           email = "raban.heller@uni-ulm.de",
-           role = c("aut", "cre", "cph"))
+Authors@R: c(
+    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph")),
+    person("Emil", "Chteinberg", role = "aut"),
+    person("Hanno", "Witte", role = "aut")
+  )
 Description: Turns per-cell marker measurements from multiplexed tissue
     images into reviewed cell types and state calls. Declares a marker
     panel and an ordered phenotype hierarchy as data, decides per image
