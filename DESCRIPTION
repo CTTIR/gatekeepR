@@ -5,7 +5,7 @@ Authors@R:
     person("R.", "Heller",
            email = "raban.heller@uni-ulm.de",
            role = c("aut", "cre", "cph"),
-      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"))
+      comment = c(affiliation = "Ulm University"))
 Description: Turns per-cell marker measurements from multiplexed tissue
     images into reviewed cell types and state calls. Declares a marker
     panel and an ordered phenotype hierarchy as data, decides per image
