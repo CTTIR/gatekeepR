@@ -12,6 +12,7 @@ authors:
     given-names: Emil
   - family-names: Witte
     given-names: Hanno
+    orcid: "https://orcid.org/0000-0001-5767-7125"
 repository-code: "https://github.com/CTTIR/gatekeepR"
 license: MIT
 abstract: >-
