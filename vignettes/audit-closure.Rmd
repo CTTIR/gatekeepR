@@ -32,7 +32,7 @@ resource_files:
 </div>
 <!-- cttir-vignette-logo: end -->
 
-Before delivery, record the following checks for the project run:
+For each project run, document the following checks before delivery:
 
 | Check | Required evidence |
 |---|---|
