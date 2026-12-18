@@ -104,10 +104,10 @@
 <p><img class="cttir-vignette-logo-light" src="figures/logo.svg" alt="gatekeepR logo" width="120" height="139"><img class="cttir-vignette-logo-dark" src="figures/logo-dark.svg" alt="gatekeepR logo" width="120" height="139"></p>
 </div>
 <!-- cttir-vignette-logo: end -->
-<p>Review actions are append-only. Each action has an order, reviewer,
-reason, image and target identity. Effective results are calculated by
-replaying the active actions; undo restores the prior effective decision
-without deleting rows.</p>
+<p>Review actions are append-only. For each action, the order, reviewer,
+reason, image and target identity are recorded. Effective results are
+calculated by replaying the active actions; undo restores the prior
+effective decision without deleting rows.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">config</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gk_example_config.html">gk_example_config</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="va">prep</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gk_prepare.html">gk_prepare</a></span><span class="op">(</span><span class="fu"><a href="../reference/gk_simulate.html">gk_simulate</a></span><span class="op">(</span>n_cells <span class="op">=</span> <span class="fl">300L</span>, seed <span class="op">=</span> <span class="fl">7L</span><span class="op">)</span>, <span class="va">config</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>

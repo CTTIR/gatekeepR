@@ -3,10 +3,10 @@
 ![gatekeepR logo](figures/logo.svg)![gatekeepR
 logo](figures/logo-dark.svg)
 
-Review actions are append-only. Each action has an order, reviewer,
-reason, image and target identity. Effective results are calculated by
-replaying the active actions; undo restores the prior effective decision
-without deleting rows.
+Review actions are append-only. For each action, the order, reviewer,
+reason, image and target identity are recorded. Effective results are
+calculated by replaying the active actions; undo restores the prior
+effective decision without deleting rows.
 
 ``` r
 

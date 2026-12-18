@@ -3,7 +3,7 @@
 ![gatekeepR logo](figures/logo.svg)![gatekeepR
 logo](figures/logo-dark.svg)
 
-Before delivery, record the following checks for the project run:
+For each project run, document the following checks before delivery:
 
 | Check         | Required evidence                                    |
 |---------------|------------------------------------------------------|

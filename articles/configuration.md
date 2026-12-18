@@ -3,8 +3,8 @@
 ![gatekeepR logo](figures/logo.svg)![gatekeepR
 logo](figures/logo-dark.svg)
 
-Configuration is explicit and serialisable. The example configuration is
-useful for smoke tests and for learning the object shape.
+Configuration is explicit and serialisable. The example configuration
+illustrates the structure of the object and can be used for smoke tests.
 
 ``` r
 

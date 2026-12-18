@@ -3,8 +3,9 @@
 ![gatekeepR logo](figures/logo.svg)![gatekeepR
 logo](figures/logo-dark.svg)
 
-Thresholds are estimates with evidence and status, not magic constants.
-List the available methods with:
+Each threshold is an estimate and should be interpreted in conjunction
+with its supporting evidence and status. The available methods are
+listed with:
 
 ``` r
 

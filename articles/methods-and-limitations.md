@@ -4,9 +4,9 @@
 logo](figures/logo-dark.svg)
 
 `gatekeepR` separates measurement preparation, correction, threshold
-estimation, classification, review, and export. This separation makes
-each decision inspectable, but it does not replace biological validation
-of a panel or threshold choice.
+estimation, classification, review, and export. Each decision can
+therefore be examined separately. This separation does not replace
+biological validation of a panel or threshold choice.
 
 Threshold methods can be sensitive to support, outliers, density shape,
 and embedding settings. A returned status and callability flag must be

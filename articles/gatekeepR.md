@@ -3,10 +3,11 @@
 ![gatekeepR logo](figures/logo.svg)![gatekeepR
 logo](figures/logo-dark.svg)
 
-`gatekeepR` turns per-cell marker measurements into reviewable phenotype
-and state calls. The same prepared objects and classifier are used by
-batch code, the review application, and the locked export. This keeps a
-reviewed result replayable after the interactive session has ended.
+`gatekeepR` assigns phenotype and state calls on the basis of per-cell
+marker measurements. The resulting calls can be reviewed. The same
+prepared objects and classifier are used by batch code, the review
+application, and the locked export. This keeps a reviewed result
+replayable after the interactive session has ended.
 
 ## The complete workflow
 
@@ -61,9 +62,9 @@ The `classification`, `states`, and `structures` objects retain the cell
 and image identifiers needed to join results back to source data. A
 locked export contains the effective calls, review ledgers,
 configuration, provenance, and a manifest.
-[`gk_verify_export()`](../reference/gk_verify_export.md) checks the
-manifest and replays the exported decisions, so downstream code can
-reject incomplete or contradictory exports.
+[`gk_verify_export()`](../reference/gk_verify_export.md) verifies the
+manifest and replays the exported decisions. Subsequent processing can
+thus reject incomplete or contradictory exports.
 
 ## Optional interfaces
 
