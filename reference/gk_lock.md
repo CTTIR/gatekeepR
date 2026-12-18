@@ -51,7 +51,7 @@ snapshot <- gk_lock(review, reviewer = "example-reviewer", status = "PENDING")
 snapshot
 #> <gk_snapshot> "gk-504f9e9e75df5c09": "PENDING"
 #> • Production eligible: FALSE
-#> • Locked: "2026-12-09T16:13:24Z"
+#> • Locked: "2026-12-18T10:19:46Z"
 snapshot$review_id
 #> [1] "gk-504f9e9e75df5c09"
 ```
