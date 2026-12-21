@@ -1,0 +1,12 @@
+# Author metadata of the consenting co-authors E. Chteinberg and H. Witte
+# (agreed 16 December 2026). Each line is a Perl regular expression; lines of
+# the repository that match one are left out of the private-term scan.
+"name": "(Chteinberg, Emil|Witte, Hanno)",
+^\s*-?\s*family-names: (Chteinberg|Witte)$
+^\s*given-names: (Emil|Hanno)$
+person\("(Emil|E\.)", "Chteinberg"
+person\("(Hanno|H\.)", "Witte"
+^\s*\\item (Emil Chteinberg|Hanno Witte) \(\\href\{https://orcid\.org/(0000-0002-9231-9291|0000-0001-5767-7125)\}\{ORCID\}\)
+^[-*] (\*\*)?(Emil Chteinberg|Hanno Witte|E\. Chteinberg|H\. Witte)(\*\*)? ?[,(]
+R\. Heller, E\. Chteinberg, H\. Witte
+R\. Heller and E\. Chteinberg and H\. Witte
