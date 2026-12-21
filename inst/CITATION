@@ -10,8 +10,13 @@ if (is.null(vers) || is.na(vers)) vers <- "unknown"
 bibentry(
   bibtype = "Manual",
   title = "gatekeepR: Reviewable Marker Gating and Phenotyping for Multiplexed Imaging",
-  author = person("R.", "Heller", email = "raban.heller@uni-ulm.de", role = c("aut", "cre")),
+  author = c(
+    person("R.", "Heller", email = "raban.heller@uni-ulm.de", role = c("aut", "cre")),
+    person("E.", "Chteinberg", role = "aut"),
+    person("H.", "Witte", role = "aut")
+  ),
   year = "2026",
   note = sprintf("R package version %s", vers),
+  doi = "10.5281/zenodo.24426372",
   url = "https://github.com/CTTIR/gatekeepR"
 )

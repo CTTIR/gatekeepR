@@ -2,12 +2,21 @@ cff-version: 1.2.0
 message: "Please cite this software when using it in research."
 type: software
 title: "gatekeepR: Reviewable Marker Gating and Phenotyping for Multiplexed Imaging"
-version: 1.2.0
+version: 1.0.0
 doi: 10.5281/zenodo.24426372
 authors:
   - family-names: Heller
     given-names: "R."
     affiliation: "Ulm University"
+    orcid: "https://orcid.org/0000-0001-8006-9742"
+  - family-names: Chteinberg
+    given-names: Emil
+    affiliation: "Ulm University"
+    orcid: "https://orcid.org/0000-0002-9231-9291"
+  - family-names: Witte
+    given-names: Hanno
+    affiliation: "Ulm University"
+    orcid: "https://orcid.org/0000-0001-5767-7125"
 repository-code: "https://github.com/CTTIR/gatekeepR"
 license: MIT
 abstract: >-
@@ -16,4 +25,4 @@ abstract: >-
 identifiers:
 - type: doi
   value: 10.5281/zenodo.24426372
-  description: Zenodo DOI (reserved; resolves once the record is published)
+  description: Zenodo DOI of the software release

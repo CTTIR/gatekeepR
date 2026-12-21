@@ -1,10 +1,21 @@
 {
   "title": "gatekeepR: Reviewable Marker Gating and Phenotyping for Multiplexed Imaging",
-  "version": "1.2.0",
+  "version": "1.0.0",
   "creators": [
     {
       "name": "Heller, R.",
-      "affiliation": "Ulm University"
+      "affiliation": "Ulm University",
+      "orcid": "0000-0001-8006-9742"
+    },
+    {
+      "name": "Chteinberg, Emil",
+      "affiliation": "Ulm University",
+      "orcid": "0000-0002-9231-9291"
+    },
+    {
+      "name": "Witte, Hanno",
+      "affiliation": "Ulm University",
+      "orcid": "0000-0001-5767-7125"
     }
   ],
   "license": "mit",
@@ -15,5 +26,14 @@
   ],
   "upload_type": "software",
   "description": "Reviewable marker gating and phenotyping for multiplexed imaging with explicit callability, append-only review ledgers and verifiable exports.",
-  "access_right": "open"
+  "access_right": "open",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/CTTIR/gatekeepR",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ]
 }

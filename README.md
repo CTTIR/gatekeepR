@@ -3,9 +3,10 @@
 <!-- badges: start -->
 [![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24426372.svg)](https://doi.org/10.5281/zenodo.24426372)
 <!-- badges: end -->
 
-Zenodo DOI reserved for the release: `10.5281/zenodo.24426372` (not yet published).
+DOI: [10.5281/zenodo.24426372](https://doi.org/10.5281/zenodo.24426372)
 
 `gatekeepR` turns per-cell marker measurements from multiplexed tissue images
 into cell types that a person has reviewed.
@@ -18,7 +19,7 @@ into cell types that a person has reviewed.
 - **Lock:** freezes the result into a single immutable review snapshot, which
   every exported file and every later analysis refers to.
 
-> **Status: 1.2.0.** The configuration, preparation, correction,
+> **Status: 1.0.0.** The configuration, preparation, correction,
 > threshold, classification, review, export and plotting paths are implemented.
 > The package is being checked for its first CRAN submission.
 
@@ -138,7 +139,7 @@ Replace the archive path with the actual built package:
 ```sh
 mkdir -p .Rlib
 R_LIBS_USER="$PWD/.Rlib" Rscript -e 'install.packages(c("cli", "data.table", "digest", "filelock", "jsonlite", "lifecycle", "MASS", "rlang", "dbscan", "ggplot2", "shiny", "uwot", "patchwork"), repos="https://cloud.r-project.org")'
-R_LIBS_USER="$PWD/.Rlib" R CMD INSTALL /path/to/gatekeepR_1.2.0.tar.gz
+R_LIBS_USER="$PWD/.Rlib" R CMD INSTALL /path/to/gatekeepR_1.0.0.tar.gz
 R_LIBS_USER="$PWD/.Rlib" R
 ```
 
@@ -202,6 +203,24 @@ merely to migrate its storage.
 The bundled panel and simulated data are examples. Study-specific method
 qualification, human review, hosted CI and submission acceptance are separate
 from local package checks.
+
+## Authors
+
+- R. Heller (maintainer; Ulm University;
+  [ORCID 0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742))
+- Emil Chteinberg (Ulm University;
+  [ORCID 0000-0002-9231-9291](https://orcid.org/0000-0002-9231-9291))
+- Hanno Witte (Ulm University;
+  [ORCID 0000-0001-5767-7125](https://orcid.org/0000-0001-5767-7125))
+
+## Citation
+
+Please cite gatekeepR as follows (`citation("gatekeepR")` gives the same
+entry with the installed version):
+
+> R. Heller, E. Chteinberg, H. Witte (2026). gatekeepR: Reviewable Marker
+> Gating and Phenotyping for Multiplexed Imaging. R package version 1.0.0.
+> <https://doi.org/10.5281/zenodo.24426372>
 
 ## Contributing
 

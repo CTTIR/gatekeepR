@@ -1,9 +1,13 @@
 ## Submission
 
-This is a new submission (gatekeepR 1.2.0).
+This is a new submission (gatekeepR 1.0.0).
 
 ## Test environments
 
+* local Ubuntu 26.04 (x86_64-pc-linux-gnu), R 4.6.2:
+  `R CMD check --as-cran` on the built gatekeepR 1.0.0 tarball on
+  21 December 2026 (gatekeepR source commit `<release commit>`), with all
+  suggested packages available: 0 errors, 0 warnings, 1 note.
 * local macOS (aarch64-apple-darwin), R 4.6.1:
   `R CMD check --as-cran` on the built tarball on 14 November 2026, with all
   suggested packages available. PDF and HTML manuals, examples and rebuilt
