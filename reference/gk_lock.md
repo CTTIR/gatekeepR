@@ -49,9 +49,9 @@ structures <- gk_structures(classification, prep)
 review <- gk_review(classification, states, structures, thresholds, prep)
 snapshot <- gk_lock(review, reviewer = "example-reviewer", status = "PENDING")
 snapshot
-#> <gk_snapshot> "gk-504f9e9e75df5c09": "PENDING"
+#> <gk_snapshot> "gk-c15969125ba1e2b1": "PENDING"
 #> • Production eligible: FALSE
-#> • Locked: "2026-12-21T15:10:29Z"
+#> • Locked: "2026-12-21T16:12:19Z"
 snapshot$review_id
-#> [1] "gk-504f9e9e75df5c09"
+#> [1] "gk-c15969125ba1e2b1"
 ```

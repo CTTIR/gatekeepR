@@ -1,6 +1,11 @@
 # Changelog
 
-## gatekeepR 1.2.0
+## gatekeepR 1.0.0
+
+This is the first CRAN and Zenodo release; it consolidates the earlier
+development versions listed below.
+
+### Development version 1.2.0
 
 Version 1.1.0 was prepared but not released; its changes are included
 here.
@@ -166,7 +171,7 @@ here.
 - The help pages, README, vignettes and these notes use British spelling
   throughout (authorisation, localisation, serialise, standardised).
 
-## gatekeepR 1.0.0
+### Development version 1.0.0
 
 Initial package implementation; CRAN publication was not established.
 

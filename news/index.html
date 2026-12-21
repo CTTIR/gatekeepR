@@ -8,7 +8,7 @@
     <!-- Standard logo aliases contain the named v5 light and dark hexes. -->
     <a class="navbar-brand me-2" href="../index.html"><img src="../logo.svg" alt="" class="themakr-navbar-logo" data-cttir-dark-src="../reference/figures/logo-dark.svg">gatekeepR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,7 +47,10 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.2.0" id="gatekeepr-120">gatekeepR 1.2.0<a class="anchor" aria-label="anchor" href="#gatekeepr-120"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.0.0" id="gatekeepr-100">gatekeepR 1.0.0<a class="anchor" aria-label="anchor" href="#gatekeepr-100"></a></h2>
+<p>This is the first CRAN and Zenodo release; it consolidates the earlier development versions listed below.</p>
+<div class="section level3">
+<h3 id="development-version-1-0-0">Development version 1.2.0<a class="anchor" aria-label="anchor" href="#development-version-1-0-0"></a></h3>
 <p>Version 1.1.0 was prepared but not released; its changes are included here.</p>
 <ul><li><p>The <code>mixture</code> threshold method no longer reports a cut when a fitted component collapses onto scores tied at the bound of the score range (at least nine in ten cells of a pool) and the cut lands next to that bound (in the last twentieth of the way from the other component). Scores with a floor or a saturation value whose cut stays between the two modes are not affected. Robust z-scores are clipped to [-5, 5]; a strongly stained marker then received a <code>CALLABLE</code> cut next to the clip (4.98 for CD8 on the example slide), and separated positive cells below it were called negative (135 of 672). Such a marker now has the status <code>NOT_CALLABLE_NO_SEPARATION</code> with a detail that names the cause. Use the <code>valley</code> or <code>tail</code> method for it, or estimate on uncorrected scores. This changes the result for affected markers; thresholds of other markers are unchanged. The get-started article now estimates on uncorrected scores, on which every stained marker of the simulated panel with enough cells is callable.</p></li>
 <li><p>The threshold article runs the code it shows; its previous example called <code><a href="../reference/gk_thresholds.html">gk_thresholds()</a></code> and <code><a href="../reference/gk_plot_thresholds.html">gk_plot_thresholds()</a></code> with arguments that do not exist. Vignette figures carry alternative text and are skipped when ggplot2 is not installed. The reference index of the site is grouped by workflow step.</p></li>
@@ -79,20 +82,21 @@
 <li><p>Prepare the first CRAN submission: the documentation is declared as British English (<code>Language: en-GB</code>), a spelling word list is added, and the version is aligned across <code>DESCRIPTION</code>, <code>inst/CITATION</code>, <code>CITATION.cff</code>, <code>.zenodo.json</code> and the README.</p></li>
 <li><p>The help pages, README, vignettes and these notes use British spelling throughout (authorisation, localisation, serialise, standardised).</p></li>
 </ul></div>
-    <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.0.0" id="gatekeepr-100">gatekeepR 1.0.0<a class="anchor" aria-label="anchor" href="#gatekeepr-100"></a></h2>
+<div class="section level3">
+<h3 id="development-version-1-0-0-1">Development version 1.0.0<a class="anchor" aria-label="anchor" href="#development-version-1-0-0-1"></a></h3>
 <p>Initial package implementation; CRAN publication was not established.</p>
 <ul><li>Added the study-neutral configuration model, cellspec 1.0 adapter, preparation and callability checks, simulator, and bundled example data.</li>
 <li>Added reproducible score corrections, per-image threshold estimation with evidence, and PCA/UMAP population embeddings.</li>
 <li>Added declarative classification, state calls, structure review, append-only review ledgers, persistence, immutable snapshots, and verifiable exports.</li>
 <li>Added plotting helpers, a Shiny review shell, reproducibility vignettes, and benchmark templates.</li>
 </ul></div>
+</div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by R. Heller.</p>
+  <p>Developed by R. Heller, Emil Chteinberg, Hanno Witte.</p>
 </div>
 
 <div class="pkgdown-footer-center themakr-footer-suite">

@@ -32,7 +32,7 @@
     <!-- Standard logo aliases contain the named v5 light and dark hexes. -->
     <a class="navbar-brand me-2" href="index.html"><img src="logo.svg" alt="" class="themakr-navbar-logo" data-cttir-dark-src="reference/figures/logo-dark.svg">gatekeepR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,7 @@
 </div>
 <!-- badges: start -->
 
-<p>Zenodo DOI reserved for the release: <code>10.5281/zenodo.24426372</code> (not yet published).</p>
+<p>DOI: <a href="https://doi.org/10.5281/zenodo.24426372" class="external-link">10.5281/zenodo.24426372</a></p>
 <p><code>gatekeepR</code> turns per-cell marker measurements from multiplexed tissue images into cell types that a person has reviewed.</p>
 <ul>
 <li>
@@ -93,7 +93,7 @@
 <strong>Lock:</strong> freezes the result into a single immutable review snapshot, which every exported file and every later analysis refers to.</li>
 </ul>
 <blockquote>
-<p><strong>Status: 1.2.0.</strong> The configuration, preparation, correction, threshold, classification, review, export and plotting paths are implemented. The package is being checked for its first CRAN submission.</p>
+<p><strong>Status: 1.0.0.</strong> The configuration, preparation, correction, threshold, classification, review, export and plotting paths are implemented. The package is being checked for its first CRAN submission.</p>
 </blockquote>
 <div class="section level2">
 <h2 id="why">Why<a class="anchor" aria-label="anchor" href="#why"></a>
@@ -260,7 +260,7 @@ phenoscapR / cohort statistics / reports</code></pre>
 <p>R 4.1 or later is required. Install the source archive prepared for this version into a project library (a compiler is needed for dependencies without binaries). Replace the archive path with the actual built package:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> .Rlib</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="va">R_LIBS_USER</span><span class="op">=</span><span class="st">"</span><span class="va">$PWD</span><span class="st">/.Rlib"</span> <span class="ex">Rscript</span> <span class="at">-e</span> <span class="st">'install.packages(c("cli", "data.table", "digest", "filelock", "jsonlite", "lifecycle", "MASS", "rlang", "dbscan", "ggplot2", "shiny", "uwot", "patchwork"), repos="https://cloud.r-project.org")'</span></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="va">R_LIBS_USER</span><span class="op">=</span><span class="st">"</span><span class="va">$PWD</span><span class="st">/.Rlib"</span> <span class="ex">R</span> CMD INSTALL /path/to/gatekeepR_1.2.0.tar.gz</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="va">R_LIBS_USER</span><span class="op">=</span><span class="st">"</span><span class="va">$PWD</span><span class="st">/.Rlib"</span> <span class="ex">R</span> CMD INSTALL /path/to/gatekeepR_1.0.0.tar.gz</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="va">R_LIBS_USER</span><span class="op">=</span><span class="st">"</span><span class="va">$PWD</span><span class="st">/.Rlib"</span> <span class="ex">R</span></span></code></pre></div>
 <p>For the published GitHub development branch, use <code>pak::pak("CTTIR/gatekeepR")</code>; unpublished maintenance changes are available only in the prepared local archive. Canonical cellspec directories use the optional adapter: <code>install.packages("cellspecR", repos = c("https://cttir.r-universe.dev", "https://cloud.r-project.org"))</code>. The bundled legacy example also works without that adapter.</p>
 <p><code>EBImage</code> is optional for the basin method, and is installed through <code>BiocManager::install("EBImage")</code>; its fftwtools dependency needs FFTW headers and libraries when built from source. It is unnecessary for the example below.</p>
@@ -283,6 +283,23 @@ phenoscapR / cohort statistics / reports</code></pre>
 <p>Preserve existing source data, model files, checkpoints and exports. Version 2 exports bind typed replay inputs, scores, localisation, effective cells and states, reviewer decisions, correction parameters, actual source identity and review status. Verification checks exact numeric transport and shared-API replay. Keep <code>snapshot$review_id_full</code> separately; pass it as <code>expected_review_id</code> to reject a substituted whole export. Hash verification is not a digital signature.</p>
 <p>Legacy exports remain inspectable with <code>gk_read_export(path, verify = FALSE)</code>; that explicitly bypasses verification. Regenerate analytical objects from the original source/configuration, review the changed results, and save a new checkpoint/export to a new path. Old correction/source bindings cannot be reused with the stronger numerical and provenance contract. Frozen residual models need explicit parameter import and requalification as described in <code><a href="reference/gk_import_residual_model.html">?gk_import_residual_model</a></code>; retain their original files and provenance. Do not refit a frozen model merely to migrate its storage.</p>
 <p>The bundled panel and simulated data are examples. Study-specific method qualification, human review, hosted CI and submission acceptance are separate from local package checks.</p>
+</div>
+<div class="section level2">
+<h2 id="authors">Authors<a class="anchor" aria-label="anchor" href="#authors"></a>
+</h2>
+<ul>
+<li>R. Heller (maintainer; Ulm University; <a href="https://orcid.org/0000-0001-8006-9742" class="external-link">ORCID 0000-0001-8006-9742</a>)</li>
+<li>Emil Chteinberg (Ulm University; <a href="https://orcid.org/0000-0002-9231-9291" class="external-link">ORCID 0000-0002-9231-9291</a>)</li>
+<li>Hanno Witte (Ulm University; <a href="https://orcid.org/0000-0001-5767-7125" class="external-link">ORCID 0000-0001-5767-7125</a>)</li>
+</ul>
+</div>
+<div class="section level2">
+<h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
+</h2>
+<p>Please cite gatekeepR as follows (<code>citation("gatekeepR")</code> gives the same entry with the installed version):</p>
+<blockquote>
+<p>R. Heller, E. Chteinberg, H. Witte (2026). gatekeepR: Reviewable Marker Gating and Phenotyping for Multiplexed Imaging. R package version 1.0.0. <a href="https://doi.org/10.5281/zenodo.24426372" class="external-link uri">https://doi.org/10.5281/zenodo.24426372</a></p>
+</blockquote>
 </div>
 <div class="section level2">
 <h2 id="contributing">Contributing<a class="anchor" aria-label="anchor" href="#contributing"></a>
@@ -334,7 +351,9 @@ phenoscapR / cohort statistics / reports</code></pre>
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>R. Heller <br><small class="roles"> Author, maintainer, copyright holder </small>   </li>
+<li>R. Heller <br><small class="roles"> Author, maintainer, copyright holder </small> <a href="https://orcid.org/0000-0001-8006-9742" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Emil Chteinberg <br><small class="roles"> Author </small> <a href="https://orcid.org/0000-0002-9231-9291" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li>Hanno Witte <br><small class="roles"> Author </small> <a href="https://orcid.org/0000-0001-5767-7125" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
 <li><a href="authors.html">More about authors...</a></li>
 </ul>
 </div>
@@ -351,7 +370,7 @@ phenoscapR / cohort statistics / reports</code></pre>
 
 
     <footer><div class="pkgdown-footer-left">
-  <p>Developed by R. Heller.</p>
+  <p>Developed by R. Heller, Emil Chteinberg, Hanno Witte.</p>
 </div>
 
 <div class="pkgdown-footer-center themakr-footer-suite">
