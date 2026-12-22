@@ -11,7 +11,8 @@ bibentry(
   bibtype = "Manual",
   title = "gatekeepR: Reviewable Marker Gating and Phenotyping for Multiplexed Imaging",
   author = c(
-    person("R.", "Heller", email = "raban.heller@uni-ulm.de", role = c("aut", "cre")),
+    person("R.", "Heller", email = "raban.heller@uni-ulm.de", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0001-8006-9742")),
     person("E.", "Chteinberg", role = "aut"),
     person("H.", "Witte", role = "aut")
   ),

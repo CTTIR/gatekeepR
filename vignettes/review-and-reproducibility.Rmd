@@ -1,6 +1,6 @@
 ---
 title: "Review and reproducibility"
-author: "R. Heller"
+author: "R. Heller ([ORCID 0000-0001-8006-9742](https://orcid.org/0000-0001-8006-9742))"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Review and reproducibility}
